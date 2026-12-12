@@ -9,10 +9,19 @@
       "commit_message": "v1 baseline production",
       "created_at": "2026-12-12T12:05:31+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:2053270ce83eacc7",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "Làm rõ điều kiện chuyển cấp và tiêu chí phân biệt P1, P2, P3; giữ model và tool.",
+      "created_at": "2026-12-12T12:09:05+00:00",
+      "langfuse_version": 2
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
@@ -21,6 +30,13 @@
       "to": 1,
       "at": "2026-12-12T12:05:31+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T12:09:15+00:00",
+      "reason": "rel-399ab384bc: gate PASS"
     }
   ]
 }
