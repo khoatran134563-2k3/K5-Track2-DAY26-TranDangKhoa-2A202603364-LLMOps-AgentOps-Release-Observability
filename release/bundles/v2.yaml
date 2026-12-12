@@ -1,0 +1,21 @@
+name: logix-ops-triage
+description: Phân loại ticket vận hành với quy tắc ưu tiên và chuyển cấp.
+commit_message: Làm rõ điều kiện chuyển cấp và tiêu chí phân biệt P1, P2, P3; giữ model và tool.
+model: logix-mini
+params:
+  temperature: 0.2
+  max_tokens: 256
+prompt: |-
+  Phân loại ticket LogiX-VN. Chỉ trả một JSON hợp lệ gồm category, priority, escalate và summary ngắn.
+  category: giao_tre, hang_hong, sai_dia_chi, hoan_tien hoặc khac.
+  P1: Sự cố nghiêm trọng hoặc khẩn, cần can thiệp ngay để hạn chế thiệt hại.
+  P2: Sự cố đã xác nhận, cần xử lý theo luồng hỗ trợ thông thường.
+  P3: Câu hỏi hoặc yêu cầu thông tin chưa có sự cố cần xử lý.
+  Đặt escalate=true khi có rủi ro nghiêm trọng hoặc cần người có thẩm quyền can thiệp; còn lại đặt false.
+  Ví dụ: đơn trễ hai ngày vẫn đang vận chuyển thường là giao_tre, P2, escalate=false.
+  Gọi lookup_order với order_id khi cần xác minh trạng thái đơn hàng.
+tools:
+  - name: lookup_order
+    description: Tra trạng thái và lịch sử vận chuyển của một đơn hàng.
+    parameters:
+      order_id: string
