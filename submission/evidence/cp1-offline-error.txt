@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\VIN Lab\K5-Track2-DAY26-TranDangKhoa-2A202603364-LLMOps-AgentOps-Release-Observability\src\part1_adk_tracing.py", line 12, in <module>
+    import asyncio
+  File "C:\Users\Admin\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\__init__.py", line 43, in <module>
+    from .windows_events import *
+  File "C:\Users\Admin\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 8, in <module>
+    import _overlapped
+ImportError: DLL load failed while importing _overlapped: An Application Control policy has blocked this file.
